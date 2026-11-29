@@ -74,6 +74,10 @@ export default function PartnerEarningsCalculator({ className = "", dark = false
         Example only, not a guarantee. Earnings depend on how many people you refer and how long they stay
         subscribed. Commissions apply to eligible paid plans and follow the partner-program terms.
       </p>
+      <p className={`mt-2 text-xs ${t.foot}`}>
+        Terms: 25% of each paid Stripe subscription payment for 12 months. Each commission clears 30 days after
+        the payment, and refunded or disputed payments don't count. Your link credits sign-ups for 30 days after a click.
+      </p>
     </div>
   );
 }

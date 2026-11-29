@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { captureReferralFromUrl } from "../utils/referralCapture";
 
 const API =
   process.env.REACT_APP_API_URL ||
@@ -105,6 +106,8 @@ export default function MarketingTracker() {
   const location = useLocation();
 
   useEffect(() => {
+    captureReferralFromUrl(window.location.search);
+
     const params = new URLSearchParams(
       window.location.search
     );

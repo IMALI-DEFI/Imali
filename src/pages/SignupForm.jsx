@@ -9,6 +9,7 @@ import nftStarter from "../assets/images/nfts/nft-starter.png";
 import nftPro from "../assets/images/nfts/nft-pro.png";
 import nftElite from "../assets/images/nfts/nft-elite.png";
 import nftAdminBot from "../assets/images/nfts/nft-admin-bot.png";
+import { saveReferralCode, getPendingReferralCode } from "../utils/referralCapture";
 
 // Plan robots (same artwork as the Plans page)
 const TIER_ROBOTS = {
@@ -107,7 +108,7 @@ export default function SignupForm() {
   const routeTier = location.pathname.split("/").pop();
   // Keep the partner's referral code even when the visitor changes plans.
   const referralFromUrl = (params.get("ref") || params.get("referral") || "").trim().slice(0,100);
-  useEffect(() => { if (referralFromUrl) localStorage.setItem("pending_referral_code", referralFromUrl); }, [referralFromUrl]);
+  useEffect(() => { if (referralFromUrl) saveReferralCode(referralFromUrl); }, [referralFromUrl]);
   
   // MODIFIED: Check for product_type
   const urlProductType = params.get("product_type") || params.get("product");
@@ -376,7 +377,7 @@ export default function SignupForm() {
       const signupData = {
         email: form.email.trim().toLowerCase(),
         first_name: form.firstName.trim(),
-        referral_code: referralFromUrl || localStorage.getItem("pending_referral_code") || null,
+        referral_code: referralFromUrl || getPendingReferralCode() || null,
         password: form.password,
         tier: form.tier,
         accepted_terms: form.acceptTerms,
