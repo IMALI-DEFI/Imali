@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wayne — Full-Stack Developer Portfolio</title>
+<meta name="description" content="Wayne, freelance full-stack developer: 15 products shipped solo across trading automation, sports analytics, web games and AI developer tools. Available for hire on Contra.">
+<meta property="og:title" content="Wayne — Full-Stack Developer Portfolio">
+<meta property="og:description" content="Trading, sports analytics, games and developer tools, built by one developer.">
+<meta property="og:url" content="https://imali-defi.com/portfolio">
+<link rel="canonical" href="https://imali-defi.com/portfolio">
+<style>
+  :root{
+    --bg:#0a0b14; --panel:#131527; --panel2:#1a1d35; --line:#262a4a;
+    --text:#eef0ff; --muted:#9aa0c7;
+    --gold:#ffc83d; --mint:#3dffb0; --pink:#ff4fa3; --sky:#4fc3ff; --violet:#a77bff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+  /* background glow */
+  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(600px 400px at 10% 0%,rgba(167,123,255,.18),transparent 70%),
+      radial-gradient(500px 400px at 95% 20%,rgba(61,255,176,.10),transparent 70%),
+      radial-gradient(600px 500px at 50% 110%,rgba(255,79,163,.10),transparent 70%)}
+  main,header,footer{position:relative;z-index:1}
+
+  /* nav */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+  .brand{font-weight:900;letter-spacing:.04em;font-size:1.15rem;text-decoration:none}
+  .brand span{color:var(--gold)}
+  .navlinks a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.92rem}
+  .navlinks a:hover{color:var(--text)}
+
+  /* hero */
+  .hero{padding:56px 0 36px;text-align:center}
+  .tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.8rem;color:var(--mint);background:rgba(61,255,176,.06);margin-bottom:18px}
+  h1{font-size:clamp(2.1rem,6vw,3.9rem);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(90deg,var(--gold),var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:640px;margin:18px auto 0;color:var(--muted);font-size:1.08rem}
+  .stats{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 20px;min-width:120px}
+  .stat b{display:block;font-size:1.5rem;color:var(--gold)}
+  .stat small{color:var(--muted);font-size:.8rem}
+
+  /* filters */
+  .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:34px 0 26px}
+  .filters button{font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 16px;border-radius:999px;transition:.2s}
+  .filters button:hover{color:var(--text);transform:translateY(-2px)}
+  .filters button.on{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:700}
+
+  /* featured */
+  .feature{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:22px}
+  .feature .art{min-height:260px;display:flex;align-items:center;justify-content:center;font-size:5rem;
+    background:radial-gradient(circle at 30% 30%,rgba(255,200,61,.35),transparent 60%),linear-gradient(135deg,#1d1640,#0d2a2a)}
+  .feature .body{padding:30px}
+  .feature h2{font-size:1.8rem;margin:8px 0}
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .25s,border-color .25s,box-shadow .25s;opacity:0;transform:translateY(16px);animation:rise .5s forwards}
+  .card:hover{transform:translateY(-6px);border-color:var(--accent,var(--violet));box-shadow:0 14px 40px -18px var(--accent,var(--violet))}
+  .card.hide{display:none}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .art{height:130px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;position:relative;
+    background:radial-gradient(circle at 25% 30%,color-mix(in srgb,var(--accent) 45%,transparent),transparent 65%),var(--panel2)}
+  .card .art span{transition:transform .3s}
+  .card:hover .art span{transform:scale(1.15) rotate(-6deg)}
+  .body{padding:20px;display:flex;flex-direction:column;flex:1}
+  .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .status{padding:3px 9px;border-radius:999px;font-weight:700;letter-spacing:.05em}
+  .s-live{background:rgba(61,255,176,.14);color:var(--mint)}
+  .s-beta{background:rgba(79,195,255,.14);color:var(--sky)}
+  .s-dev{background:rgba(255,200,61,.14);color:var(--gold)}
+  .s-oss{background:rgba(167,123,255,.16);color:var(--violet)}
+  .card h3{font-size:1.25rem;margin:10px 0 6px}
+  .card p{color:var(--muted);font-size:.94rem}
+  ul.pts{list-style:none;margin:12px 0 0;font-size:.88rem}
+  ul.pts li{padding-left:18px;position:relative;margin:4px 0}
+  ul.pts li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--accent,var(--violet))}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .stack span{font-size:.72rem;padding:3px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+  .links{margin-top:auto;padding-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:.88rem;padding:9px 15px;border-radius:10px;background:var(--accent,var(--violet));color:#0a0b14;transition:.2s}
+  .btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .soon{font-size:.85rem;color:var(--muted);font-style:italic}
+
+  section h2.sec{font-size:1.5rem;margin:56px 0 18px}
+
+  /* about + cta */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .box h3{margin-bottom:10px}
+  .box p{color:var(--muted)}
+  .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .skills span{font-size:.82rem;padding:6px 11px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+  .cta{margin:56px 0;text-align:center;padding:44px 24px;border-radius:24px;border:1px solid var(--line);
+    background:linear-gradient(135deg,rgba(167,123,255,.18),rgba(61,255,176,.10))}
+  .cta h2{font-size:clamp(1.6rem,4vw,2.3rem)}
+  .cta p{color:var(--muted);margin:10px auto 22px;max-width:560px}
+  .cta .btn{--accent:var(--gold);margin:4px}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.85rem;text-align:center}
+
+  @media (max-width:760px){
+    .feature,.about{grid-template-columns:1fr}
+    .feature .art{min-height:170px;font-size:4rem}
+    .navlinks a:not(:last-child){display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header class="wrap">
+  <nav>
+    <a class="brand" href="/">IMALI<span>-DEFI</span></a>
+    <div class="navlinks">
+      <a href="#products">Products</a>
+      <a href="#services">Services</a>
+      <a href="#dev">Developer</a>
+      <a class="hire" href="#">Hire me →</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="tag">● Available for freelance work on Contra</div>
+    <h1>Full-stack developer.<br><span class="grad">15 products, shipped solo.</span></h1>
+    <p>I'm Wayne. I take ideas from blank repo to live product: trading bots and exchange integrations, data APIs, dashboards, browser games and AI tooling. Everything below I built and run myself.</p>
+    <div class="links" style="justify-content:center;padding-top:22px"><a class="btn hire" style="--accent:var(--gold)" href="#">Hire me on Contra</a><a class="btn ghost" href="#products">See the work</a></div>
+    <div class="stats">
+      <div class="stat"><b>15</b><small>projects</small></div>
+      <div class="stat"><b>3</b><small>live websites</small></div>
+      <div class="stat"><b>3</b><small>open-source repos</small></div>
+      <div class="stat"><b>1</b><small>developer</small></div>
+    </div>
+  </section>
+
+  <div class="filters" role="tablist">
+    <button class="on" data-f="all">All</button>
+    <button data-f="fintech">Trading &amp; Fintech</button>
+    <button data-f="sports">Sports Analytics</button>
+    <button data-f="games">Games</button>
+    <button data-f="dev">Developer &amp; AI</button>
+    <button data-f="saas">SaaS &amp; Automation</button>
+  </div>
+
+  <!-- FEATURED -->
+  <article class="feature card" data-cat="fintech" style="--accent:var(--gold)">
+    <div class="art"><span>📈</span></div>
+    <div class="body">
+      <div class="meta"><span>Flagship · Trading &amp; Fintech</span><span class="status s-live">Live</span></div>
+      <h2>IMALI-DEFI</h2>
+      <p>A noncustodial trading platform that runs crypto, stock, futures and DEX bots from one dashboard. It teaches market basics as you go, and your funds stay on your own exchange.</p>
+      <ul class="pts">
+        <li>Stock, spot, crypto futures and DEX sniping bots (OKX, Alpaca, BSC/ETH/Polygon)</li>
+        <li>Free practice trading with no time limit, plus a free A–F portfolio grader</li>
+        <li>Two-tier bot safety model, nonce-safe concurrent swaps and a full member dashboard</li>
+      </ul>
+      <div class="stack"><span>React</span><span>Node.js</span><span>OKX API</span><span>Alpaca</span><span>EVM</span><span>Oracle Cloud</span></div>
+      <div class="links"><a class="btn" href="/">See it live</a></div>
+    </div>
+  </article>
+
+  <section id="products">
+    <div class="grid">
+
+      <article class="card" data-cat="fintech" style="--accent:var(--mint)">
+        <div class="art"><span>🧪</span></div>
+        <div class="body">
+          <div class="meta"><span>Trading &amp; Fintech</span><span class="status s-beta">Running</span></div>
+          <h3>IMALI Shadow Lab</h3>
+          <p>A research engine that tests trading strategies in the background. It moves the ones that prove themselves into IMALI's live bots.</p>
+          <ul class="pts"><li>Strategy-component testing</li><li>Promotes winners to live trading</li></ul>
+          <div class="stack"><span>Python</span><span>Backtesting</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="sports" style="--accent:var(--sky)">
+        <div class="art"><span>🏈</span></div>
+        <div class="body">
+          <div class="meta"><span>Sports Analytics</span><span class="status s-live">Live</span></div>
+          <h3>Sports Jedi</h3>
+          <p>Sports picks and odds analysis, with its own player-prop model for NBA and NFL. It's built to help fans read lines smarter, not to be a sportsbook.</p>
+          <ul class="pts"><li>Parlay Grader: enter a parlay, get a grade</li><li>Long-shot picks and game-day matchup cards</li><li>$19.95/mo membership</li></ul>
+          <div class="stack"><span>React</span><span>Node.js</span><span>Netlify</span></div>
+          <div class="links"><a class="btn" href="https://sportsjedi.com">sportsjedi.com</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="sports dev" style="--accent:var(--sky)">
+        <div class="art"><span>🔌</span></div>
+        <div class="body">
+          <div class="meta"><span>Sports · Developer</span><span class="status s-beta">Developer API</span></div>
+          <h3>Sports Jedi API</h3>
+          <p>The data behind Sports Jedi, packaged for developers: picks, odds analysis and original player props, all through one API.</p>
+          <div class="stack"><span>REST API</span><span>Node.js</span></div>
+          <div class="links"><a class="btn ghost" href="https://sportsjedi.com">Learn more</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="saas" style="--accent:var(--violet)">
+        <div class="art"><span>🛠️</span></div>
+        <div class="body">
+          <div class="meta"><span>SaaS</span><span class="status s-beta">Early access</span></div>
+          <h3>Managed Admin Panel</h3>
+          <p>A ready-made admin panel for founders with apps, covering users, signups, payments and social posting. It's the same control center I use to run every product on this page.</p>
+          <div class="stack"><span>React</span><span>Node.js</span><span>Stripe</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="saas" style="--accent:var(--mint)">
+        <div class="art"><span>🎯</span></div>
+        <div class="body">
+          <div class="meta"><span>Automation</span><span class="status s-dev">Internal</span></div>
+          <h3>Opportunity Engine</h3>
+          <p>An automated pipeline that finds contracts and opportunities, then handles the outreach. It includes a Bid Desk that sends RFQs to subcontractors.</p>
+          <div class="stack"><span>Node.js</span><span>Automation</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="games">
+    <h2 class="sec">🎮 Games · Black Culture Vault</h2>
+    <div class="grid">
+
+      <article class="card" data-cat="games" style="--accent:var(--pink)">
+        <div class="art"><span>🏛️</span></div>
+        <div class="body">
+          <div class="meta"><span>Games</span><span class="status s-live">Live</span></div>
+          <h3>Black Culture Vault</h3>
+          <p>A culture trivia game and the home base for every game below, with animation and sound throughout.</p>
+          <div class="stack"><span>Web</span><span>Animation</span></div>
+          <div class="links"><a class="btn" href="https://blackculturevault.com">Play now</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="games" style="--accent:var(--violet)">
+        <div class="art"><span>🃏</span></div>
+        <div class="body">
+          <div class="meta"><span>Games</span><span class="status s-dev">In development</span></div>
+          <h3>Kasri</h3>
+          <p>A three-lane real-time card battler set in a Black American fantasy world. It has original fighters, 3D characters and a "rally" charger card.</p>
+          <div class="stack"><span>3D</span><span>Multiplayer</span><span>Tripo</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="games" style="--accent:var(--gold)">
+        <div class="art"><span>⚔️</span></div>
+        <div class="body">
+          <div class="meta"><span>Games</span><span class="status s-dev">In development</span></div>
+          <h3>Yasuke: Rise of the Samurai</h3>
+          <p>A slow, timing-based samurai duel game. Every sword has its own combo in each of the four stances, and you win blades and whole dojos through challenges.</p>
+          <div class="stack"><span>Unity</span><span>Web</span><span>3D</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="games" style="--accent:var(--sky)">
+        <div class="art"><span>🎈</span></div>
+        <div class="body">
+          <div class="meta"><span>Games</span><span class="status s-live">Playable</span></div>
+          <h3>Bobble</h3>
+          <p>A falling-block puzzle where the blocks are balloons, and the black balloon pops everything close to it.</p>
+          <div class="stack"><span>Web</span><span>Canvas</span></div>
+          <div class="links"><a class="btn" href="https://blackculturevault.com/clash">Play Bobble</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="games" style="--accent:var(--mint)">
+        <div class="art"><span>♠️</span></div>
+        <div class="body">
+          <div class="meta"><span>Games</span><span class="status s-dev">In development</span></div>
+          <h3>Classic Card Games</h3>
+          <p>Spades, Tunk, Solitaire and Poker on a custom Black-culture card deck. Online 2v2 Spades has ranked skill tournaments.</p>
+          <div class="stack"><span>Web</span><span>Multiplayer</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="games" style="--accent:var(--pink)">
+        <div class="art"><span>🎨</span></div>
+        <div class="body">
+          <div class="meta"><span>Games</span><span class="status s-dev">In development</span></div>
+          <h3>Rangi</h3>
+          <p>A multiplayer first-person paintball shooter with paint-filled water-balloon grenades. It has 3D characters on realistic forts, ruins and mazes.</p>
+          <div class="stack"><span>3D</span><span>Multiplayer</span><span>FPS</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="dev">
+    <h2 class="sec">🧑‍💻 Developer &amp; AI tools</h2>
+    <div class="grid">
+
+      <article class="card" data-cat="dev" style="--accent:var(--violet)">
+        <div class="art"><span>🖥️</span></div>
+        <div class="body">
+          <div class="meta"><span>Developer &amp; AI</span><span class="status s-oss">Open source</span></div>
+          <h3>IMALI Commander</h3>
+          <p>A self-hosted tool that lets AI assistants work on your own machine or server. The core is free, and a Pro license costs $9/mo or $79/yr.</p>
+          <div class="stack"><span>MCP</span><span>Node.js</span><span>Self-install</span></div>
+          <div class="links"><a class="btn" href="https://github.com/IMALI-DEFI/imali-commander">GitHub</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="dev sports" style="--accent:var(--sky)">
+        <div class="art"><span>🤖</span></div>
+        <div class="body">
+          <div class="meta"><span>Developer &amp; AI</span><span class="status s-oss">Open source</span></div>
+          <h3>Sports Jedi MCP</h3>
+          <p>An MCP server that gives AI assistants access to Sports Jedi picks and analysis. It's published on npm and the official MCP registry.</p>
+          <div class="stack"><span>MCP</span><span>npm</span></div>
+          <div class="links"><a class="btn" href="https://github.com/IMALI-DEFI/sports-jedi-mcp">GitHub</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="dev fintech" style="--accent:var(--gold)">
+        <div class="art"><span>🧠</span></div>
+        <div class="body">
+          <div class="meta"><span>Developer &amp; AI</span><span class="status s-oss">Open source</span></div>
+          <h3>IMALI MCP Server</h3>
+          <p>A read-only MCP server that gives AI assistants access to IMALI market data and education. It's published on npm and the official MCP registry.</p>
+          <div class="stack"><span>MCP</span><span>npm</span></div>
+          <div class="links"><a class="btn" href="https://github.com/IMALI-DEFI/imali-mcp-server">GitHub</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 class="sec">💼 What I can build for you</h2>
+    <div class="grid">
+      <div class="box"><h3>📈 Trading bots &amp; exchange APIs</h3><p>Automated strategies, CEX/DEX integrations (OKX, Alpaca, EVM chains), backtesting and risk controls.</p></div>
+      <div class="box"><h3>🖥️ Web apps &amp; dashboards</h3><p>React frontends, Node.js backends, member areas, admin panels and Stripe subscriptions.</p></div>
+      <div class="box"><h3>🤖 AI &amp; MCP integrations</h3><p>MCP servers that connect your product to AI assistants, published to npm and the MCP registry.</p></div>
+      <div class="box"><h3>🎮 Browser &amp; 3D games</h3><p>Multiplayer web games, Unity prototypes and image-to-3D character pipelines.</p></div>
+      <div class="box"><h3>🔌 Data APIs</h3><p>Developer APIs with your own models and data, built to replace costly third-party feeds.</p></div>
+      <div class="box"><h3>⚙️ Automation</h3><p>Social schedulers, onboarding email funnels, lead pipelines and other workflows that run on their own.</p></div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="box">
+      <h3>About me</h3>
+      <p>I'm Wayne, a solo full-stack developer. I build products end to end: backend, frontend, game design, payments, automation and the marketing that gets them in front of people.</p>
+      <div class="skills"><span>React</span><span>Node.js</span><span>Python</span><span>Unity</span><span>Stripe</span><span>Trading APIs</span><span>MCP servers</span><span>Oracle Cloud</span><span>Netlify</span><span>3D pipelines</span></div>
+    </div>
+    <div class="box">
+      <h3>Work with me</h3>
+      <p>Open to freelance and contract projects, from a single integration to a full product build. Send me a project brief on Contra and I'll reply with a plan.</p>
+      <div class="links" style="padding-top:16px">
+        <a class="btn hire" style="--accent:var(--mint)" href="#">Hire me on Contra</a>
+        <a class="btn ghost" href="https://www.threads.net/@whoisblackgriff">Threads</a>
+        <a class="btn ghost" href="https://github.com/IMALI-DEFI">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Have a project in mind?</h2>
+    <p>Tell me what you want to build. I'll scope it, build it and ship it.</p>
+    <a class="btn hire" href="#">Hire me on Contra</a>
+    <a class="btn ghost" href="https://github.com/IMALI-DEFI">View GitHub</a>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> IMALI-DEFI · Built by Wayne · Trading involves risk; nothing here is financial advice.</footer>
+
+<script>
+  // ▼ Paste your Contra profile link here. If left blank, "Hire" buttons fall back to Threads.
+  const CONTRA_URL = "";
+  const HIRE = CONTRA_URL || "https://www.threads.net/@whoisblackgriff";
+  document.querySelectorAll(".hire").forEach(a=>{a.href=HIRE;a.target="_blank";a.rel="noopener";});
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // stagger card entrance
+  document.querySelectorAll('.grid .card').forEach((c,i)=>c.style.animationDelay=(i%6)*70+'ms');
+  // filters
+  const btns=document.querySelectorAll('.filters button');
+  const cards=document.querySelectorAll('.card');
+  const secs=document.querySelectorAll('#products,#games,#dev');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    const f=b.dataset.f;
+    cards.forEach(c=>{
+      const show=f==='all'||c.dataset.cat.split(' ').includes(f);
+      c.classList.toggle('hide',!show);
+    });
+    secs.forEach(s=>{
+      const any=[...s.querySelectorAll('.card')].some(c=>!c.classList.contains('hide'));
+      s.style.display=any?'':'none';
+    });
+  }));
+</script>
+</body>
+</html>
