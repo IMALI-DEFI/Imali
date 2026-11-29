@@ -158,15 +158,26 @@ const ReferralAnalytics = ({
 
   // Process bulk payouts
   const processBulkPayouts = async () => {
-    if (!window.confirm('⚠️ WARNING: This will process all pending payouts above $50 minimum. This action cannot be undone. Continue?')) {
-      return;
-    }
-
     setProcessing(true);
     try {
       const token = getAuthToken();
       if (!token) {
         showToast('Please log in to process payouts', 'error');
+        return;
+      }
+
+      // Preview first: show exactly who gets paid before any money moves.
+      const preview = await axios.post(
+        `${API_BASE}/api/admin/referrals/process-payouts`,
+        { dry_run: true, min_payout: 50 },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      const skipped = (preview.data.results || []).filter(r => r.status === 'skipped').length;
+      if (!preview.data.processed) {
+        showToast(`No partner payouts are ready (minimum $50 cleared)${skipped ? `; ${skipped} partner(s) still need Stripe setup` : ''}.`, 'info');
+        return;
+      }
+      if (!window.confirm(`Send ${preview.data.processed} Stripe payout(s) totaling $${preview.data.total_amount}?${skipped ? `\n${skipped} partner(s) skipped until they finish Stripe setup.` : ''}\nThis can't be undone.`)) {
         return;
       }
 

@@ -32,6 +32,7 @@ import referralBot from "../assets/images/cards/referralbot.png";
 
 import { MascotLogo } from "../components/game/GameKit";
 import PartnerEarningsCalculator from "../components/PartnerEarningsCalculator";
+import PartnerProgramPanel from "../components/PartnerProgramPanel";
 // Glass Card Component
 const GlassCard = ({ children, className = "", gradient = "from-white/5 to-white/5" }) => (
   <div className={`relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br ${gradient} backdrop-blur-xl shadow-xl ${className}`}>
@@ -634,6 +635,8 @@ const ReferralSystem = () => {
           </p>
           <PartnerEarningsCalculator dark className="mx-auto mt-6 max-w-xl" />
         </div>
+
+        {isAuthenticated && <PartnerProgramPanel />}
 
         {/* Connection Status */}
         {(isConnected || isAuthenticated) && (
